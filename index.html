@@ -13,7 +13,21 @@
 --bronze:#c9824a;--silver:#c3ccd6;--gold:#f0bf3f;--emerald:#34d399;--rubin:#ef3b5d;--amber:#f59a2b;--sapphire:#4c8dff}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4f2fa;--panel:#fff;--line:#dcd8ec;--tx:#1b1830;--mut:#6b6685}}
 :root[data-theme="dark"]{--bg:#0e0d14;--panel:#171622;--line:#2a2840;--tx:#ece9f5;--mut:#8f8aa8}
+:root[data-theme="light"]{--bg:#f4f2fa;--panel:#fff;--line:#dcd8ec;--tx:#1b1830;--mut:#6b6685}
 *,*:before,*:after{box-sizing:inherit}
+/* ===== Fasllar (Event) ===== */
+:root[data-season="winter"]{--acc:#4cc9ff;--tint:rgba(76,201,255,.16)}
+:root[data-season="spring"]{--acc:#ff7eb6;--tint:rgba(255,126,182,.14)}
+:root[data-season="summer"]{--acc:#ffb020;--tint:rgba(255,176,32,.14)}
+:root[data-season="autumn"]{--acc:#e8762b;--tint:rgba(232,118,43,.15)}
+body{background-image:linear-gradient(180deg,var(--tint,transparent),transparent 320px);background-repeat:no-repeat}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.evb{text-align:center;padding:22px 16px}.eve{font-size:54px;line-height:1}.evb h2{margin:8px 0 4px;font-size:30px}
+.evb .meta{margin:0 0 12px}
+.evb .kv{text-align:left}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.sgrid .pickb{margin:0;padding:12px}.sgrid .pickb[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--bg))}
+.admtag{display:inline-block;font:800 10px/1 Manrope,sans-serif;letter-spacing:.12em;background:var(--acc);color:#111;border-radius:6px;padding:3px 7px;vertical-align:middle;margin-left:8px}
 [hidden]{display:none!important}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.4 Manrope,system-ui,sans-serif;min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
@@ -41,20 +55,21 @@ button,input,select{font:inherit;color:inherit}
 .av img{width:100%;height:100%;object-fit:cover}
 .un{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}.un span{color:var(--mut);font-size:12px}
 .choose{margin:22px 2px 10px;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--mut)}
-.gt{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:128px;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--panel);overflow:hidden;cursor:pointer;text-align:left}
+.gt{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:128px;border:1px solid #2a2840;border-radius:16px;padding:14px;background:#0e0d14;color:#fff;overflow:hidden;cursor:pointer;text-align:left;transition:transform .15s}
+.gt:active{transform:scale(.985)}
 .gt .bg{position:absolute;inset:0;background-size:cover;background-position:center 20%;opacity:.95;-webkit-mask-image:linear-gradient(90deg,transparent 12%,#000 70%);mask-image:linear-gradient(90deg,transparent 12%,#000 70%)}
 .gt>*:not(.bg){position:relative}
-.gi{width:44px;height:44px;border-radius:12px;background:rgba(255,90,60,.16);color:var(--acc);display:flex;align-items:center;justify-content:center;flex:none}
+.gi{width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);display:flex;align-items:center;justify-content:center;flex:none}
 .gtx{flex:1;min-width:0;display:flex;flex-direction:column}
-.gtx b{font:700 22px/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.04em}
-.gtx i{font-style:normal;color:var(--mut);font-size:12px;margin-top:3px}
+.gtx b{font:700 24px/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.04em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.gtx i{font-style:normal;color:#cfcbe0;font-size:12px;margin-top:3px}
 .gtx em{font-style:normal;font-size:12px;font-weight:800;color:var(--acc);margin-top:6px}
-.chev{font-size:26px;color:var(--mut)}
+.chev{font-size:26px;color:#cfcbe0}
 /* game header */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 14px 8px;border-bottom:1px solid var(--line)}
 .bk{border:1px solid var(--line);background:var(--panel);border-radius:10px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
 .tt{flex:1;min-width:0}
-.tt h1{margin:0;font-size:24px;line-height:1}
+.tt h1{margin:0;font-size:20px;letter-spacing:.02em;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sub{color:var(--mut);font-size:12px;margin-top:2px}.sub:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-right:6px;vertical-align:middle}
 .curs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
 .cur{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 12px 5px 8px;font-weight:800;font-size:13px}
@@ -112,7 +127,7 @@ button,input,select{font:inherit;color:inherit}
 .card.emp{border-style:dashed;border-color:var(--line);display:flex;align-items:center;justify-content:center;aspect-ratio:3/4;color:var(--mut);font-size:30px;background:transparent}
 .card.emp:disabled{opacity:.5;cursor:default}
 .bld{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
-.bi{width:34px;height:34px;border-radius:10px;background:rgba(255,90,60,.14);color:var(--acc);display:flex;align-items:center;justify-content:center;flex:none}
+.bi{width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);display:flex;align-items:center;justify-content:center;flex:none}
 .bi .ic{width:18px;height:18px}.bld.e .bi{background:var(--line);color:var(--mut)}
 .bt{flex:1;min-width:0;display:flex;flex-direction:column}.bt b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bt i{font-style:normal;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
@@ -126,7 +141,7 @@ button,input,select{font:inherit;color:inherit}
 .ct{position:relative;border:2px solid var(--c);border-radius:11px;overflow:hidden;background:var(--panel);cursor:pointer;padding:0;display:block;width:100%;text-align:left}
 .ct img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
 .ct .ov{position:absolute;left:0;right:0;bottom:0;padding:16px 6px 5px;background:linear-gradient(transparent,rgba(0,0,0,.88));color:#fff;line-height:1.15}
-.ct .ov b{display:block;font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct .ov b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:11px;font-weight:800;overflow:hidden;line-height:1.15}
 .ct .ov i{display:block;font-style:normal;font-size:10px;color:#cfcbe0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ct .stb{position:absolute;top:5px;right:5px;background:#f0bf3f;color:#111;font-weight:800;font-size:10px;padding:1px 5px;border-radius:6px}
 .ct .ok{position:absolute;top:5px;left:5px;width:20px;height:20px;border-radius:50%;background:#34d399;color:#06281c;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
@@ -211,7 +226,7 @@ button,input,select{font:inherit;color:inherit}
 /* ===== More / Shop / Draw ===== */
 .mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px}
 .mt{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:16px 8px;cursor:pointer;min-height:130px}
-.mt .mi{width:46px;height:46px;border-radius:13px;background:rgba(255,90,60,.14);color:var(--acc);display:flex;align-items:center;justify-content:center}
+.mt .mi{width:46px;height:46px;border-radius:13px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);display:flex;align-items:center;justify-content:center}
 .mt b{font:700 17px/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.05em;text-transform:uppercase}.mt i{font-style:normal;font-size:11px;color:var(--mut);line-height:1.3}
 .wal{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .wal div{padding:12px 6px;text-align:center;border-left:1px solid var(--line)}.wal div:first-child{border-left:0}
@@ -282,9 +297,11 @@ button,input,select{font:inherit;color:inherit}
   </div>
   <div id="prof" hidden></div>
   <div id="arenav" hidden></div>
+  <div id="eventv" hidden></div>
   <div id="morev" hidden></div>
   <nav class="nav" id="nav"></nav>
 </section>
+<canvas id="fx" aria-hidden="true"></canvas>
 <div class="toast" id="toast" hidden></div>
 <div class="res" id="res" hidden></div>
 <div class="draw" id="draw" hidden></div>
@@ -300,8 +317,8 @@ const T={uz:{loading:"Ma'lumotlar yuklanmoqda…",choose:"O'YINNI TANLANG",gsub:
  en:{loading:"Loading data…",choose:"CHOOSE YOUR GAME",gsub:"Tactical card battles",player:"Player",all:"All",search:"Search by name",power:"By power",hp:"By HP",str:"By STR",name:"By name",cards:"cards",none:"Nothing found. Change the search or pick another tier.",HP:"HP",STR:"Attack",mana:"Mana",dodge:"Reaction",agility:"Agility",dur:"Durability",ab:"Abilities",act:"Active",pas:"Passive",noab:"No abilities",close:"Close",lv:"Level",nSquad:"Squad",nCards:"Cards",nMe:"Profile",squad:"SQUAD",hint:"Tap a slot to pick a fighter from your collection.",total:"Squad power",noteam:"Your squad is empty. Build one in the bot with /team.",slotT:"SLOT",now:"now:",empty:"empty",freeSlot:"Free the slot",saved:"SAVED SQUADS",slotN:"Slot",equip:"Equip",save:"Save",setok:"Squad set:",freed:"Slot freed",loaded:"Squad loaded",savedTo:"Saved to slot",deleted:"Deleted",err:"Error: cannot reach the server",hintro:"View only.",wallet:"WALLET",prog:"PROGRESS",skulls:"Skulls",souls:"Souls",gems:"Gems",level:"Level",owned:"Cards",chT:"COLLECTION",more:"Show more",fsl:"full screen",pw:"POWER",ag:"AGILITY",re:"REACTION",du:"DURABILITY",sm:"STRENGTH SKILL",spd:"SPEED",tch:"TECHNIQUE",mn:"MANA",nodata:"Cannot reach the server. The bot may be restarting: close and reopen the mini app in 20–30 seconds.",partial:"List is shortened: strongest cards shown."}};
 Object.assign(T.uz,{retry:"Qayta urinish",closeApp:"Yopish",nArena:"Arena",fwT:"FRAKSIYA URUSHI",fwSub:"Ketma-ket bir necha jang",fac:"Fraksiya",season:"Sezon tugashiga",mut:"KUNLIK MUTATOR",battleN:"jang",rewardL:"mukofot",fightBtn:"Jang",doneToday:"bugun yutildi",board:"Fraksiya reytingi",pickT:"FRAKSIYANGIZNI TANLANG",pickW:"Diqqat: tanlovni keyin o'zgartirib bo'lmaydi!",fight:"JANG",fwar:"Fraksiya urushi",yourAtk:"Sizning navbat: hujum",yourDef:"Sizning navbat: mudofaa",pickSw:"Jangchini tanlang",won1:"Jang yutildi",turn:"NAVBAT",fullBoard:"Butun maydon",attack:"Hujum",block:"Blok",dodge:"Qochish",counter:"Qarshi zarba",swap:"Jangchini almashtirish",next:"Keyingi jang",back:"Orqaga",dmg:"zarar",youTake:"siz olasiz",chance:"imkon",came:"Oldingi voqealar",stuck:"Jang qotib qoldimi?",stuckT:"Jang javob bermasa, taslim bo'lib qaytadan boshlang.",surr:"Taslim bo'lish",won:"G'ALABA",lost:"MAG'LUBIYAT",quit:"TASLIM BO'LINDI",turns:"navbat",ptsL:"fraksiya ochkosi",failed:"Urinish muvaffaqiyatsiz. Qaytadan boshlashingiz mumkin.",boardT:"FRAKSIYA REYTINGI",wait:"Yuklanmoqda…"});
 Object.assign(T.en,{retry:"Retry",closeApp:"Close",nArena:"Arena",fwT:"FACTION WARS",fwSub:"A run of several battles in a row",fac:"Faction",season:"Season ends in",mut:"MUTATOR OF THE DAY",battleN:"battle(s)",rewardL:"reward",fightBtn:"Fight",doneToday:"won today",board:"Faction ranking",pickT:"CHOOSE YOUR FACTION",pickW:"Careful: you cannot change this later!",fight:"FIGHT",fwar:"Faction war",yourAtk:"Your turn: attack",yourDef:"Your turn: defence",pickSw:"Pick a fighter",won1:"Battle won",turn:"TURN",fullBoard:"Full board",attack:"Attack",block:"Block",dodge:"Dodge",counter:"Counter",swap:"Switch fighter",next:"Next battle",back:"Back",dmg:"damage",youTake:"you take",chance:"chance",came:"What came before",stuck:"Fight stuck?",stuckT:"If the fight does not respond, surrender and start again.",surr:"Surrender",won:"VICTORY",lost:"DEFEAT",quit:"SURRENDERED",turns:"turns",ptsL:"faction points",failed:"Run failed. You can start over.",boardT:"FACTION RANKING",wait:"Loading…"});
-Object.assign(T.uz,{nMore:"Ko'proq",nShop:"Do'kon",mShop:"Do'kon",mShopS:"Paketlar va xaridlar",mProf:"Profil",mProfS:"Hamyon va progress",walT:"HAMYON",freeT:"BEPUL PAKETLAR",freeS:"kuniga bir necha marta",paidT:"PULLIK PAKETLAR",paidS:"karta tasodifiy, daraja kafolatli",openB:"OCHISH",inT:"yana",hh:"soat",mm:"daq",oneRand:"1 ta tasodifiy {t} karta",geDesc:"Oltin; har 41-chisi Emerald kafolatli",dailyN:"KUNLIK SOVG'A",cardDrawn:"KARTA TUSHDI",cardsDrawn:"KARTALAR TUSHDI",claim:"OLISH",newC:"YANGI KARTA",upC:"KUCHAYDI",maxC:"MAKSIMUM: QAYTARILDI",bought:"Sotib olindi",skulls2:"KALLA",souls2:"JON",gems2:"GEMS",noMoney:"Mablag' yetmaydi"});
-Object.assign(T.en,{nMore:"More",nShop:"Shop",mShop:"Shop",mShopS:"Packs and purchases",mProf:"Profile",mProfS:"Wallet and progress",walT:"WALLET",freeT:"FREE PACKS",freeS:"several times a day",paidT:"PAID PACKS",paidS:"the card is random, the tier is guaranteed",openB:"OPEN",inT:"in",hh:"h",mm:"min",oneRand:"1 random {t} card",geDesc:"Gold; every 41st is a guaranteed Emerald",dailyN:"DAILY GIFT",cardDrawn:"CARD DRAWN",cardsDrawn:"CARDS DRAWN",claim:"CLAIM",newC:"NEW CARD",upC:"UPGRADED",maxC:"MAX: REFUNDED",bought:"Purchased",skulls2:"SKULLS",souls2:"SOULS",gems2:"GEMS",noMoney:"Not enough funds"});
+Object.assign(T.uz,{nEvent:"Event",fxOn:"Qor/effekt animatsiyasi",on:"Yoqiq",off:"O'chiq",admT:"ADMIN",admS:"Faslni tanlang. Hamma o'yinchilarda ilova ko'rinishi shunga almashadi.",seaSet:"Fasl o'zgardi",nMore:"Ko'proq",nShop:"Do'kon",mShop:"Do'kon",mShopS:"Paketlar va xaridlar",mProf:"Profil",mProfS:"Hamyon va progress",walT:"HAMYON",freeT:"BEPUL PAKETLAR",freeS:"kuniga bir necha marta",paidT:"PULLIK PAKETLAR",paidS:"karta tasodifiy, daraja kafolatli",openB:"OCHISH",inT:"yana",hh:"soat",mm:"daq",oneRand:"1 ta tasodifiy {t} karta",geDesc:"Oltin; har 41-chisi Emerald kafolatli",dailyN:"KUNLIK SOVG'A",cardDrawn:"KARTA TUSHDI",cardsDrawn:"KARTALAR TUSHDI",claim:"OLISH",newC:"YANGI KARTA",upC:"KUCHAYDI",maxC:"MAKSIMUM: QAYTARILDI",bought:"Sotib olindi",skulls2:"KALLA",souls2:"JON",gems2:"GEMS",noMoney:"Mablag' yetmaydi"});
+Object.assign(T.en,{nEvent:"Event",fxOn:"Snow / effect animation",on:"On",off:"Off",admT:"ADMIN",admS:"Pick a season. The app look changes for every player.",seaSet:"Season changed",nMore:"More",nShop:"Shop",mShop:"Shop",mShopS:"Packs and purchases",mProf:"Profile",mProfS:"Wallet and progress",walT:"WALLET",freeT:"FREE PACKS",freeS:"several times a day",paidT:"PAID PACKS",paidS:"the card is random, the tier is guaranteed",openB:"OPEN",inT:"in",hh:"h",mm:"min",oneRand:"1 random {t} card",geDesc:"Gold; every 41st is a guaranteed Emerald",dailyN:"DAILY GIFT",cardDrawn:"CARD DRAWN",cardsDrawn:"CARDS DRAWN",claim:"CLAIM",newC:"NEW CARD",upC:"UPGRADED",maxC:"MAX: REFUNDED",bought:"Purchased",skulls2:"SKULLS",souls2:"SOULS",gems2:"GEMS",noMoney:"Not enough funds"});
 let S={screen:"hub",lang:"uz",view:"squad",tier:"all",q:"",sort:"power",n:4,more:null},ME=null,OPEN=[],DIAG="";
 try{const s=JSON.parse(localStorage.getItem("lc_state")||"{}");if(s.lang)S.lang=s.lang;if(s.n)S.n=s.n;if(s.sort)S.sort=s.sort}catch(e){}
 const $=id=>document.getElementById(id);
@@ -312,6 +329,66 @@ const IC={
  squad:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/></svg>',
  me:'<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>'};
 IC.arena='<svg class="ic" viewBox="0 0 24 24"><path d="M4 21V9l2-1V5h3v3l3-2 3 2V5h3v3l2 1v12"/><path d="M10 21v-6h4v6"/></svg>';
+
+const SEA={
+ winter:{e:"❄️",n:{uz:"Qish",en:"Winter"},d:{uz:"Qishki vibe: qor yog'moqda, muz ranglari.",en:"Winter vibe: falling snow and icy colours."},
+  ic:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 2v20M4.2 7l15.6 10M4.2 17L19.8 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg>'},
+ spring:{e:"🌸",n:{uz:"Bahor",en:"Spring"},d:{uz:"Bahorgi vibe: gul barglari uchib yuribdi.",en:"Spring vibe: drifting petals."},
+  ic:'<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="5.6" r="3"/><circle cx="18.4" cy="12" r="3"/><circle cx="12" cy="18.4" r="3"/><circle cx="5.6" cy="12" r="3"/></svg>'},
+ summer:{e:"☀️",n:{uz:"Yoz",en:"Summer"},d:{uz:"Yozgi vibe: iliq nur va uchqunlar.",en:"Summer vibe: warm light and fireflies."},
+  ic:'<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>'},
+ autumn:{e:"🍂",n:{uz:"Kuz",en:"Autumn"},d:{uz:"Kuzgi vibe: barglar to'kilmoqda.",en:"Autumn vibe: falling leaves."},
+  ic:'<svg class="ic" viewBox="0 0 24 24"><path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15zM5 19l9-9"/></svg>'}
+};
+let SEASON="winter",ADMIN=false;
+try{const x=localStorage.getItem("lc_season");if(x&&SEA[x])SEASON=x}catch(e){}
+Object.defineProperty(IC,"event",{get(){return SEA[SEASON].ic}});
+const FX={ps:[],raf:0,on:true,last:0};
+try{if(localStorage.getItem("lc_fx")==="0")FX.on=false}catch(e){}
+const RM=window.matchMedia?matchMedia("(prefers-reduced-motion:reduce)"):{matches:false};
+function fxLight(){return getComputedStyle(document.documentElement).getPropertyValue("--bg").trim().toLowerCase()==="#f4f2fa"}
+function fxNew(init){const w=innerWidth,h=innerHeight,r=Math.random,up=SEASON==="summer";
+  return{x:r()*w,y:init?r()*h:(up?h+20:-20),s:2+r()*4,v:.4+r()*1.1,d:r()*6.28,a:.45+r()*.55,rot:r()*6.28,vr:(r()-.5)*.06,k:r()}}
+function fxFrame(ts){
+  FX.raf=requestAnimationFrame(fxFrame);
+  if(document.hidden||ts-FX.last<33)return;FX.last=ts;
+  const cv=$("fx"),c=cv.getContext("2d"),w=cv.width,h=cv.height,lt=fxLight();
+  c.clearRect(0,0,w,h);
+  const LC=["#e8762b","#c0392b","#d9a21b","#8a5a2b"];
+  for(const p of FX.ps){
+    p.d+=.02;p.rot+=p.vr;
+    if(SEASON==="summer"){p.y-=p.v*.5;p.x+=Math.sin(p.d)*.8;if(p.y<-20){Object.assign(p,fxNew(false))}}
+    else{p.y+=p.v*(SEASON==="winter"?1:.8);p.x+=Math.sin(p.d)*(SEASON==="winter"?.6:1);if(p.y>h+20){Object.assign(p,fxNew(false))}}
+    if(SEASON==="winter"){c.fillStyle=lt?"rgba(110,160,230,"+p.a+")":"rgba(255,255,255,"+p.a+")";c.beginPath();c.arc(p.x,p.y,p.s*.6,0,6.283);c.fill()}
+    else if(SEASON==="summer"){const a=p.a*(.5+.5*Math.sin(p.d*3));c.fillStyle="rgba(255,190,40,"+(a*.25)+")";c.beginPath();c.arc(p.x,p.y,p.s*1.4,0,6.283);c.fill();c.fillStyle="rgba(255,215,90,"+a+")";c.beginPath();c.arc(p.x,p.y,p.s*.45,0,6.283);c.fill()}
+    else{c.save();c.translate(p.x,p.y);c.rotate(p.rot);c.fillStyle=SEASON==="spring"?"rgba(255,140,185,"+p.a+")":LC[(p.k*4)|0];c.globalAlpha=SEASON==="spring"?1:.85;c.beginPath();c.ellipse(0,0,p.s*1.3,p.s*.7,0,0,6.283);c.fill();c.restore()}
+  }
+}
+function fxRun(){
+  cancelAnimationFrame(FX.raf);FX.raf=0;
+  const cv=$("fx");if(!cv)return;cv.width=innerWidth;cv.height=innerHeight;
+  cv.getContext("2d").clearRect(0,0,cv.width,cv.height);
+  if(!FX.on||RM.matches)return;
+  const n=Math.min(60,Math.round(innerWidth/8));FX.ps=Array.from({length:n},()=>fxNew(true));
+  FX.raf=requestAnimationFrame(fxFrame);
+}
+window.addEventListener("resize",()=>{clearTimeout(FX.rt);FX.rt=setTimeout(fxRun,200)});
+function applySeason(){
+  document.documentElement.dataset.season=SEASON;
+  try{localStorage.setItem("lc_season",SEASON)}catch(e){}
+  fxRun();
+}
+function drawEvent(){
+  const el=$("eventv"),s=SEA[SEASON],L=S.lang;
+  let h=`<div class="box evb"><div class="eve">${s.e}</div><h2 class="hd">${s.n[L]}</h2><p class="meta">${s.d[L]}</p><div class="kv"><span>${t("fxOn")}</span><button class="btn" id="fxt">${FX.on?t("on"):t("off")}</button></div></div>`;
+  if(ADMIN)h+=`<div class="box"><h2 class="hd">${t("admT")}<span class="admtag">OWNER</span></h2><p class="meta" style="margin:6px 0 0">${t("admS")}</p><div class="sgrid">${Object.keys(SEA).map(k=>`<button class="pickb" data-sea="${k}" aria-pressed="${k===SEASON}"><span>${SEA[k].e}</span><b>${SEA[k].n[L]}</b></button>`).join("")}</div></div>`;
+  el.innerHTML=h;
+}
+$("eventv").onclick=async e=>{
+  if(e.target.closest("#fxt")){FX.on=!FX.on;try{localStorage.setItem("lc_fx",FX.on?"1":"0")}catch(x){}fxRun();drawEvent();return}
+  const b=e.target.closest("[data-sea]");if(!b||!ADMIN||b.dataset.sea===SEASON)return;
+  try{const st=await call("/api/season",{season:b.dataset.sea});LAST=JSON.stringify(st);applyState(st);drawHead();drawEvent();toast(t("seaSet")+": "+SEA[SEASON].n[S.lang])}catch(x){toast(t("err"),true)}
+};
 function nd(){return `<p class="empty">${t("nodata")}${DIAG?`<small style="display:block;margin-top:12px;opacity:.6;word-break:break-all">${esc(DIAG)}</small>`:""}<span style="display:flex;gap:10px;justify-content:center;margin-top:18px"><button class="btn pri" data-retry="1">${t("retry")}</button><button class="btn" data-closeapp="1">${t("closeApp")}</button></span></p>`}
 function save(){try{localStorage.setItem("lc_state",JSON.stringify({lang:S.lang,n:S.n,sort:S.sort}))}catch(e){}}
 function fmt(v){const a=Math.abs(v);for(const[u,x]of[[1e18,"Qi"],[1e15,"Qa"],[1e12,"T"],[1e9,"B"],[1e6,"M"],[1e3,"K"]])if(a>=u)return+(v/u).toFixed(2)+x;return String(v)}
@@ -357,7 +434,7 @@ async function call(path,body){
     API=na;return await go();
   }
 }
-function applyState(st){ME={lvl:st.user.lvl,skulls:st.user.skulls,souls:st.user.souls,gems:st.user.gems,total:st.cards.length,cards:st.cards,builds:st.builds||{},ro:false}}
+function applyState(st){ME={lvl:st.user.lvl,skulls:st.user.skulls,souls:st.user.souls,gems:st.user.gems,total:st.cards.length,cards:st.cards,builds:st.builds||{},ro:false};ADMIN=!!st.admin;if(st.season&&SEA[st.season]&&st.season!==SEASON){SEASON=st.season;applySeason()}}
 let TT=0;
 function toast(m,err){const e=$("toast");e.textContent=m;e.className="toast"+(err?" err":"");e.hidden=false;clearTimeout(TT);TT=setTimeout(()=>{e.hidden=true},2600)}
 async function act(path,body,msg){
@@ -605,19 +682,19 @@ function cur(e,v){return `<span class="cur"><span>${e}</span>${fmt(v||0)}</span>
 function drawHead(){
   const v=S.view,base=mineList();
   $("back").innerHTML=IC.back;$("gico").innerHTML=IC.cards;
-  $("sub").textContent=t(v==="more"?(S.more==="shop"?"nShop":S.more==="profile"?"nMe":"nMore"):{squad:"nSquad",cards:"nCards",arena:"nArena"}[v]);
+  $("sub").textContent=t(v==="more"?(S.more==="shop"?"nShop":S.more==="profile"?"nMe":"nMore"):{squad:"nSquad",cards:"nCards",arena:"nArena",event:"nEvent"}[v]);
   $("curs").hidden=!ME;$("curs").innerHTML=ME?cur("💀",ME.skulls)+cur("👻",ME.souls)+cur("💎",ME.gems):"";
   $("q").placeholder=t("search");
   $("sort").innerHTML=["power","hp","str","name"].map(k=>`<option value="${k}"${S.sort===k?" selected":""}>${t(k)}</option>`).join("");
   $("tabs").innerHTML=`<button class="tab" data-t="all" aria-pressed="${S.tier==="all"}">${t("all")} ${base.length}</button>`+TIERS.map(k=>`<button class="tab" data-t="${k}" aria-pressed="${S.tier===k}">${TN[S.lang][k]} ${base.filter(c=>c.tier===k).length}</button>`).join("");
   $("chT").textContent=t("chT");
-  $("nav").innerHTML=[["squad","nSquad"],["cards","nCards"],["arena","nArena"],["more","nMore"]].map(([k,l])=>`<button data-v="${k}" aria-pressed="${v===k}">${IC[k]}${t(l)}</button>`).join("");
+  $("nav").innerHTML=[["squad","nSquad"],["cards","nCards"],["arena","nArena"],["event","nEvent"],["more","nMore"]].map(([k,l])=>`<button data-v="${k}" aria-pressed="${v===k}">${IC[k]}${t(l)}</button>`).join("");
   document.querySelectorAll("#cols button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.n===S.n)));
 }
 function drawView(){
   const v=S.view;OPEN=[];
   $("sqv").hidden=v!=="squad";$("cardsv").hidden=v!=="cards";$("prof").hidden=v!=="me";
-  $("arenav").hidden=v!=="arena";$("morev").hidden=v!=="more";if(v==="arena"){drawArena();return}
+  $("arenav").hidden=v!=="arena";$("morev").hidden=v!=="more";$("eventv").hidden=v!=="event";if(v==="event"){drawEvent();return}if(v==="arena"){drawArena();return}
   if(v==="more"){drawMore();return}
   if(v==="squad"){drawSquad()
   }else if(v==="cards"){
@@ -708,7 +785,7 @@ async function decodeMe(){
     return me;
   }catch(e){return null}
 }
-(async()=>{const t0=Date.now();$("sptxt").textContent=t("loading");ME=await decodeMe();try{Telegram.WebApp.ready();Telegram.WebApp.expand()}catch(e){}
+(async()=>{const t0=Date.now();$("sptxt").textContent=t("loading");ME=await decodeMe();applySeason();try{const W=Telegram.WebApp;if(W.colorScheme)document.documentElement.dataset.theme=W.colorScheme;W.ready();W.expand();const bg=getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();if(bg){W.setHeaderColor&&W.setHeaderColor(bg);W.setBackgroundColor&&W.setBackgroundColor(bg)}}catch(e){}
 try{const st0=await Promise.race([call("/api/state"),new Promise((_,r)=>setTimeout(()=>r(new Error("timeout")),9000))]);LAST=JSON.stringify(st0);applyState(st0)}catch(e){DIAG="api: "+(API||"-").replace(/^https?:\/\//,"")+" · "+(e&&e.message?e.message:"timeout")}
 show();setTimeout(()=>{const sp=$("splash");sp.classList.add("out");setTimeout(()=>sp.remove(),500)},Math.max(0,1600-(Date.now()-t0)))})();
 </script>
