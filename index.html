@@ -73,6 +73,8 @@ body{background-image:var(--sky);background-repeat:no-repeat;background-attachme
 /* ===== White Pearl Cards ===== */
 .wpt{position:relative;display:block;width:calc(100% - 28px);height:150px;margin:12px 14px 0;border:1px solid rgba(255,255,255,.4);border-radius:16px;overflow:hidden;cursor:pointer;color:#fff;background:#0b1230;padding:0;transition:transform .15s}
 .wpt:active{transform:scale(.985)}
+.wpcd{position:absolute;top:8px;right:8px;z-index:3;font:700 11px/1 system-ui,sans-serif;color:#fff;background:rgba(10,12,30,.72);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 9px;white-space:nowrap;backdrop-filter:blur(4px)}
+.wpst .wpcd{position:static;display:inline-block}
 .wpt .pb{--pbg:url(wp_banner.jpg),radial-gradient(circle at 50% 36%,#fff 0 5%,#eaf0ff 13%,#9db1e6 38%,#3b4a9a 72%,#161a45 100%);position:absolute;inset:0;background-image:var(--pbg);background-size:cover;background-position:center}
 .wpt:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.65));pointer-events:none}
 .wpt .sh{position:absolute;inset:0;z-index:1;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.38) 50%,transparent 62%);transform:translateX(-130%);animation:shn 4.5s ease-in-out infinite;pointer-events:none}
@@ -522,7 +524,14 @@ function applySeason(){
   fxRun();musBtns();if(SEASON!=="winter")musStop();
 }
 S.ev=S.ev||"";
-const WP={ready:false,d:null,err:false,loading:false,busy:false};
+const WP={ready:false,d:null,err:false,loading:false,busy:false,endAt:0};
+function wpLeftTxt(){const ms=WP.endAt-Date.now();if(ms<=0)return"";const m=Math.floor(ms/60000),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mi=m%60;return S.lang==="uz"?`⏳ ${d} kun ${h} soat ${mi} daq`:`⏳ ${d}d ${h}h ${mi}m`}
+function wpTick(){
+  if(!WP.endAt)return;
+  if(WP.endAt-Date.now()<=0){if(WP.ready){WP.ready=false;if(S.view==="event"){S.ev="";try{drawHead()}catch(x){}drawEvent()}}return}
+  const x=wpLeftTxt();document.querySelectorAll(".wpcd").forEach(e=>e.textContent=x);
+}
+setInterval(wpTick,20000);
 function wpArt(c){const col=TCOL[c.tier]||"#fff";const svg=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'><defs><radialGradient id='p' cx='.35' cy='.3'><stop offset='0' stop-color='#fff'/><stop offset='.55' stop-color='#cfd9f2'/><stop offset='1' stop-color='#7f90c0'/></radialGradient><linearGradient id='b' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${col}' stop-opacity='.6'/><stop offset='1' stop-color='#0c0e2c'/></linearGradient></defs><rect width='300' height='400' fill='url(#b)'/><circle cx='150' cy='170' r='70' fill='url(#p)'/><text x='150' y='190' font-size='64' text-anchor='middle' fill='${col}' font-family='sans-serif' font-weight='800'>?</text></svg>`;return "data:image/svg+xml;utf8,"+encodeURIComponent(svg)}
 function wpMerge(defs,ready){
   for(const d of defs){
@@ -532,7 +541,7 @@ function wpMerge(defs,ready){
 }
 async function wpLoad(){
   if(WP.loading)return;WP.loading=true;WP.err=false;
-  try{WP.d=await call("/api/wp/state");wpMerge(WP.d.cards,WP.d.ready)}catch(e){WP.err=true}
+  try{WP.d=await call("/api/wp/state");if(WP.d.left!=null)WP.endAt=Date.now()+WP.d.left*1000;WP.ready=!!WP.d.ready;wpMerge(WP.d.cards,true);if(!WP.ready){S.ev="";drawHead()}}catch(e){WP.err=true}
   WP.loading=false;if(S.view==="event"&&S.ev==="wp")drawEvent();
 }
 function drawWP(){
@@ -546,7 +555,7 @@ function drawWP(){
   const can=d.ready?"":" disabled";
   const dis1=can||(gems<d.price.one?" data-no=1":""),dis10=can||(gems<d.price.ten?" data-no=1":"");
   el.innerHTML=`<div class="wpst"><div class="wph"><b>White Pearl Cards</b><span class="wgem">💎 ${fmt(gems)}</span></div>
-  <section class="wpr s"><div class="wpl">S TIER<i>${R.amber}%</i></div><div class="wpcs one">${am.map(c=>tile(c,true)).join("")}</div></section>
+  <div style="margin:0 0 8px"><span class="wpcd">${wpLeftTxt()}</span></div><section class="wpr s"><div class="wpl">S TIER<i>${R.amber}%</i></div><div class="wpcs one">${am.map(c=>tile(c,true)).join("")}</div></section>
   <section class="wpr e"><div class="wpl">${TN[L].emerald.toUpperCase()}<i>${R.emerald}%</i></div><div class="wpcs four">${em.map(c=>tile(c)).join("")}</div></section>
   <section class="wpr b"><div class="wpl">B TIER</div><div class="wpcs three">${bt}</div></section></div>
   <div class="wpbar"><button class="wps" data-spin="1"${dis1}><small>1 SPIN</small><b>💎 ${d.price.one}</b></button><button class="wps hot" data-spin="10"${dis10}><small>10 SPINS</small><b>💎 ${d.price.ten}</b><em>-10%</em></button></div>`;
@@ -583,7 +592,7 @@ async function wpSpin(n){
 function drawEvent(){
   if(S.ev==="wp"){drawWP();return}
   const el=$("eventv"),L=S.lang;
-  let h=banner(190)+((WP.ready||ADMIN)?`<button class="wpt" data-wpo="1"><span class="pb"${API?` style="background-image:url(${API}/api/wp/banner),var(--pbg)"`:""}></span><span class="sh"></span><b>White Pearl Cards</b></button>`:"")+`<div class="box"><div class="kv" style="border-top:0;padding-top:0"><span>${t("fxOn")}</span><button class="btn" id="fxt">${FX.on?t("on"):t("off")}</button></div></div>`;
+  let h=(WP.ready?`<button class="wpt" data-wpo="1"><span class="pb"${API?` style="background-image:url(${API}/api/wp/banner),var(--pbg)"`:""}></span><span class="sh"></span><span class="wpcd">${wpLeftTxt()}</span><b>White Pearl Cards</b></button>`:"")+`<div class="box"><div class="kv" style="border-top:0;padding-top:0"><span>${t("fxOn")}</span><button class="btn" id="fxt">${FX.on?t("on"):t("off")}</button></div></div>`;
   if(ADMIN)h+=`<div class="box"><h2 class="hd">${t("admT")}<span class="admtag">OWNER</span></h2><p class="meta" style="margin:6px 0 0">${t("admS")}</p><div class="sgrid">${Object.keys(SEA).map(k=>`<button class="pickb" data-sea="${k}" aria-pressed="${k===SEASON}"><span>${SEA[k].e}</span><b>${SEA[k].n[L]}</b></button>`).join("")}</div></div>`;
   el.innerHTML=h;
 }
@@ -700,7 +709,7 @@ async function call(path,body){
     API=na;return await go();
   }
 }
-function applyState(st){ME={lvl:st.user.lvl,skulls:st.user.skulls,souls:st.user.souls,gems:st.user.gems,total:st.cards.length,cards:st.cards,builds:st.builds||{},ro:false};ADMIN=!!st.admin;WP.ready=!!st.wp;if(st.xc&&st.xc.length)wpMerge(st.xc,true);if(st.season&&SEA[st.season]&&st.season!==SEASON){SEASON=st.season;applySeason()}}
+function applyState(st){ME={lvl:st.user.lvl,skulls:st.user.skulls,souls:st.user.souls,gems:st.user.gems,total:st.cards.length,cards:st.cards,builds:st.builds||{},ro:false};ADMIN=!!st.admin;WP.ready=!!st.wp;WP.endAt=st.wpl?Date.now()+st.wpl*1000:0;if(st.xc&&st.xc.length)wpMerge(st.xc,true);if(st.season&&SEA[st.season]&&st.season!==SEASON){SEASON=st.season;applySeason()}}
 let TT=0;
 function toast(m,err){const e=$("toast");e.textContent=m;e.className="toast"+(err?" err":"");e.hidden=false;clearTimeout(TT);TT=setTimeout(()=>{e.hidden=true},2600)}
 async function act(path,body,msg){
