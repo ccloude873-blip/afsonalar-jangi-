@@ -69,6 +69,67 @@ body{background-image:var(--sky);background-repeat:no-repeat;background-attachme
 .evb .kv{text-align:left}
 .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .sgrid .pickb{margin:0;padding:12px}.sgrid .pickb[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--bg))}
+
+/* ===== White Pearl Cards ===== */
+.wpt{position:relative;display:block;width:calc(100% - 28px);height:150px;margin:12px 14px 0;border:1px solid rgba(255,255,255,.4);border-radius:16px;overflow:hidden;cursor:pointer;color:#fff;background:#0b1230;padding:0;transition:transform .15s}
+.wpt:active{transform:scale(.985)}
+.wpt .pb{--pbg:url(wp_banner.jpg),radial-gradient(circle at 50% 36%,#fff 0 5%,#eaf0ff 13%,#9db1e6 38%,#3b4a9a 72%,#161a45 100%);position:absolute;inset:0;background-image:var(--pbg);background-size:cover;background-position:center}
+.wpt:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.65));pointer-events:none}
+.wpt .sh{position:absolute;inset:0;z-index:1;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.38) 50%,transparent 62%);transform:translateX(-130%);animation:shn 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes shn{55%,100%{transform:translateX(130%)}}
+.wpt b{position:absolute;left:0;right:0;bottom:12px;z-index:2;font:700 32px/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.75)}
+.wpst{margin:12px 14px 0;border-radius:18px;padding:14px 10px 14px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.2);color:#fff;background:radial-gradient(circle at 50% 0,#3a4aa8 0,#1b1f58 45%,#0c0e2c 100%)}
+.wpst:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.55) 0 1px,transparent 2px) 0 0/38px 38px;opacity:.28;pointer-events:none}
+.wph{position:relative;display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.wph b{font:700 22px/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.wgem{background:rgba(255,255,255,.14);border-radius:999px;padding:5px 11px;font-weight:800;white-space:nowrap;flex:none}
+.wpr{position:relative;margin-top:16px;padding:14px 8px 8px;border-radius:14px;background:rgba(8,10,38,.5);border:1px solid rgba(255,255,255,.14)}
+.wpl{position:absolute;top:-10px;left:10px;padding:4px 14px 4px 10px;font:800 13px/1 Manrope,sans-serif;letter-spacing:.1em;color:#111;background:var(--lc);clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%);display:flex;gap:8px}
+.wpl i{font-style:normal;opacity:.7}
+.wpr.s{--lc:#f59a2b;border-color:rgba(245,154,43,.6);box-shadow:inset 0 0 26px -10px #f59a2b}
+.wpr.e{--lc:#34d399;border-color:rgba(52,211,153,.4)}.wpr.b{--lc:#9fb3ff}
+.wpcs{display:grid;gap:8px}
+.wpcs.one{grid-template-columns:minmax(0,176px);justify-content:center}
+.wpcs.four{grid-template-columns:repeat(4,1fr)}.wpcs.three{grid-template-columns:repeat(3,1fr)}
+.wpc{position:relative;padding:0;border:2px solid var(--c);border-radius:10px;overflow:hidden;background:#000;aspect-ratio:3/4;cursor:pointer;display:block;width:100%}
+.wpc img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.wpc .wpn{position:absolute;left:0;right:0;bottom:0;padding:16px 3px 4px;font:700 10px/1.1 Manrope,sans-serif;background:linear-gradient(transparent,rgba(0,0,0,.88));color:#fff;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-align:center}
+.wpc.big{box-shadow:0 0 26px -4px var(--c);animation:amb 3s ease-in-out infinite}
+@keyframes amb{50%{box-shadow:0 0 42px 2px var(--c)}}
+.wpb{border:2px solid var(--c);border-radius:10px;padding:14px 4px;text-align:center;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 30%,#10133a),#10133a)}
+.wpb b{display:block;font:700 19px/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.wpb i{font-style:normal;color:var(--c);font-weight:800}
+.wpbar{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:5;display:grid;grid-template-columns:1fr 1.25fr;gap:10px;margin:14px 14px 0}
+.wps{position:relative;border:0;border-radius:14px;padding:11px 6px;cursor:pointer;color:#14123a;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;background:linear-gradient(160deg,#e2dcff,#a99bff);box-shadow:0 8px 20px -6px rgba(0,0,0,.7)}
+.wps small{font:800 12px/1 Manrope,sans-serif;letter-spacing:.1em}.wps b{font:800 20px/1 Manrope,sans-serif}
+.wps.hot{background:linear-gradient(160deg,#ffe9a8,#ffb347)}
+.wps em{position:absolute;top:-8px;right:8px;font-style:normal;background:#ff5a3c;color:#fff;font:800 11px/1 Manrope,sans-serif;padding:3px 6px;border-radius:6px}
+.wps[disabled]{filter:grayscale(.75) brightness(.8);cursor:not-allowed}
+.wpo{position:fixed;inset:0;z-index:69;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#1a1f5c 0,#070820 72%);animation:rfade .3s both;overflow:hidden}
+.wpo .pl{position:relative;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 7%,#f5f8ff 18%,#c9d6f2 52%,#7f90c0 100%);box-shadow:0 0 50px rgba(255,255,255,.7),inset -14px -18px 34px rgba(110,130,190,.6),inset 10px 10px 22px #fff;animation:plin .7s cubic-bezier(.2,1.4,.4,1) both}
+.wpo .pl:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,120,200,.28),rgba(120,200,255,.28),rgba(255,240,140,.28),rgba(160,255,200,.28),rgba(255,120,200,.28));mix-blend-mode:screen;animation:spn 6s linear infinite}
+@keyframes spn{to{transform:rotate(360deg)}}
+.wpo .pl svg{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.wpo .pl svg polyline{fill:none;stroke:var(--pc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px var(--pc));stroke-dasharray:140;stroke-dashoffset:140}
+.wpo.sk .pl{animation:shk .12s linear infinite}
+.wpo.cr .pl svg{opacity:1}.wpo.cr .pl svg polyline{animation:crk .7s forwards}.wpo.cr .pl svg polyline+polyline{animation-delay:.15s}
+.wpo.cr .pl{box-shadow:0 0 70px var(--pc),0 0 130px var(--pc),inset 0 0 40px var(--pc)}
+.wpo .rg{position:absolute;width:150px;height:150px;border-radius:50%;border:3px solid var(--pc);opacity:0}
+.wpo .fl{position:absolute;inset:0;background:#fff;opacity:0}
+.wpo .pt{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--pc);box-shadow:0 0 12px var(--pc);opacity:0}
+.wpo.bu .pl{animation:plbu .35s forwards}.wpo.bu .rg{animation:rgo .9s ease-out forwards}.wpo.bu .fl{animation:flo .8s ease-out}.wpo.bu .pt{animation:pto .9s ease-out forwards}
+@keyframes plin{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes shk{0%{transform:translate(-3px,1px) rotate(-2deg)}25%{transform:translate(3px,-2px) rotate(2deg)}50%{transform:translate(-2px,-3px) rotate(-1deg)}75%{transform:translate(2px,3px) rotate(2deg)}100%{transform:translate(-3px,1px) rotate(-2deg)}}
+@keyframes crk{to{stroke-dashoffset:0}}
+@keyframes plbu{to{transform:scale(2.6);opacity:0}}
+@keyframes rgo{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(6)}}
+@keyframes flo{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+@keyframes pto{from{opacity:1;transform:translate(0,0)}to{opacity:0;transform:translate(var(--x),var(--y))}}
+@media (prefers-reduced-motion:reduce){.wpt .sh,.wpc.big,.wpo .pl:before{animation:none}}
+@media (max-width:400px){.row>.gi{display:none}}
+.wpt b{font-size:28px!important}
+.musb{min-width:34px;padding:0 8px;font-size:16px}
+.tt h1{font-size:18px!important;letter-spacing:.01em!important}.musb[aria-pressed=true]{background:var(--acc);color:#111;border-color:var(--acc)}
 .admtag{display:inline-block;font:800 10px/1 Manrope,sans-serif;letter-spacing:.12em;background:var(--acc);color:#111;border-radius:6px;padding:3px 7px;vertical-align:middle;margin-left:8px}
 [hidden]{display:none!important}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -323,7 +384,7 @@ button,input,select{font:inherit;color:inherit}
 <section id="hub" hidden></section>
 <section id="game" hidden>
   <header class="top">
-    <div class="row"><button class="bk" id="back" aria-label="Back"></button><span class="gi" id="gico"></span><div class="tt"><h1 id="ttl">LOOKISM CARDS</h1><div class="sub" id="sub"></div></div><button class="pill langbtn"></button></div>
+    <div class="row"><button class="bk" id="back" aria-label="Back"></button><span class="gi" id="gico"></span><div class="tt"><h1 id="ttl">LOOKISM CARDS</h1><div class="sub" id="sub"></div></div><button class="pill musb" hidden aria-label="Music">♪</button><button class="pill langbtn"></button></div>
     <div class="curs" id="curs"></div>
   </header>
   <div id="sqv" hidden></div>
@@ -359,8 +420,8 @@ const T={uz:{loading:"Ma'lumotlar yuklanmoqda…",choose:"O'YINNI TANLANG",gsub:
  en:{loading:"Loading data…",choose:"CHOOSE YOUR GAME",gsub:"Tactical card battles",player:"Player",all:"All",search:"Search by name",power:"By power",hp:"By HP",str:"By STR",name:"By name",cards:"cards",none:"Nothing found. Change the search or pick another tier.",HP:"HP",STR:"Attack",mana:"Mana",dodge:"Reaction",agility:"Agility",dur:"Durability",ab:"Abilities",act:"Active",pas:"Passive",noab:"No abilities",close:"Close",lv:"Level",nSquad:"Squad",nCards:"Cards",nMe:"Profile",squad:"SQUAD",hint:"Tap a slot to pick a fighter from your collection.",total:"Squad power",noteam:"Your squad is empty. Build one in the bot with /team.",slotT:"SLOT",now:"now:",empty:"empty",freeSlot:"Free the slot",saved:"SAVED SQUADS",slotN:"Slot",equip:"Equip",save:"Save",setok:"Squad set:",freed:"Slot freed",loaded:"Squad loaded",savedTo:"Saved to slot",deleted:"Deleted",err:"Error: cannot reach the server",hintro:"View only.",wallet:"WALLET",prog:"PROGRESS",skulls:"Skulls",souls:"Souls",gems:"Gems",level:"Level",owned:"Cards",chT:"COLLECTION",more:"Show more",fsl:"full screen",pw:"POWER",ag:"AGILITY",re:"REACTION",du:"DURABILITY",sm:"STRENGTH SKILL",spd:"SPEED",tch:"TECHNIQUE",mn:"MANA",nodata:"Cannot reach the server. The bot may be restarting: close and reopen the mini app in 20–30 seconds.",partial:"List is shortened: strongest cards shown."}};
 Object.assign(T.uz,{retry:"Qayta urinish",closeApp:"Yopish",nArena:"Arena",fwT:"FRAKSIYA URUSHI",fwSub:"Ketma-ket bir necha jang",fac:"Fraksiya",season:"Sezon tugashiga",mut:"KUNLIK MUTATOR",battleN:"jang",rewardL:"mukofot",fightBtn:"Jang",doneToday:"bugun yutildi",board:"Fraksiya reytingi",pickT:"FRAKSIYANGIZNI TANLANG",pickW:"Diqqat: tanlovni keyin o'zgartirib bo'lmaydi!",fight:"JANG",fwar:"Fraksiya urushi",yourAtk:"Sizning navbat: hujum",yourDef:"Sizning navbat: mudofaa",pickSw:"Jangchini tanlang",won1:"Jang yutildi",turn:"NAVBAT",fullBoard:"Butun maydon",attack:"Hujum",block:"Blok",dodge:"Qochish",counter:"Qarshi zarba",swap:"Jangchini almashtirish",next:"Keyingi jang",back:"Orqaga",dmg:"zarar",youTake:"siz olasiz",chance:"imkon",came:"Oldingi voqealar",stuck:"Jang qotib qoldimi?",stuckT:"Jang javob bermasa, taslim bo'lib qaytadan boshlang.",surr:"Taslim bo'lish",won:"G'ALABA",lost:"MAG'LUBIYAT",quit:"TASLIM BO'LINDI",turns:"navbat",ptsL:"fraksiya ochkosi",failed:"Urinish muvaffaqiyatsiz. Qaytadan boshlashingiz mumkin.",boardT:"FRAKSIYA REYTINGI",wait:"Yuklanmoqda…"});
 Object.assign(T.en,{retry:"Retry",closeApp:"Close",nArena:"Arena",fwT:"FACTION WARS",fwSub:"A run of several battles in a row",fac:"Faction",season:"Season ends in",mut:"MUTATOR OF THE DAY",battleN:"battle(s)",rewardL:"reward",fightBtn:"Fight",doneToday:"won today",board:"Faction ranking",pickT:"CHOOSE YOUR FACTION",pickW:"Careful: you cannot change this later!",fight:"FIGHT",fwar:"Faction war",yourAtk:"Your turn: attack",yourDef:"Your turn: defence",pickSw:"Pick a fighter",won1:"Battle won",turn:"TURN",fullBoard:"Full board",attack:"Attack",block:"Block",dodge:"Dodge",counter:"Counter",swap:"Switch fighter",next:"Next battle",back:"Back",dmg:"damage",youTake:"you take",chance:"chance",came:"What came before",stuck:"Fight stuck?",stuckT:"If the fight does not respond, surrender and start again.",surr:"Surrender",won:"VICTORY",lost:"DEFEAT",quit:"SURRENDERED",turns:"turns",ptsL:"faction points",failed:"Run failed. You can start over.",boardT:"FACTION RANKING",wait:"Loading…"});
-Object.assign(T.uz,{nEvent:"Event",fxOn:"Qor/effekt animatsiyasi",on:"Yoqiq",off:"O'chiq",admT:"ADMIN",admS:"Faslni tanlang. Hamma o'yinchilarda ilova ko'rinishi shunga almashadi.",seaSet:"Fasl o'zgardi",nMore:"Ko'proq",nShop:"Do'kon",mShop:"Do'kon",mShopS:"Paketlar va xaridlar",mProf:"Profil",mProfS:"Hamyon va progress",walT:"HAMYON",freeT:"BEPUL PAKETLAR",freeS:"kuniga bir necha marta",paidT:"PULLIK PAKETLAR",paidS:"karta tasodifiy, daraja kafolatli",openB:"OCHISH",inT:"yana",hh:"soat",mm:"daq",oneRand:"1 ta tasodifiy {t} karta",geDesc:"Oltin; har 41-chisi Emerald kafolatli",dailyN:"KUNLIK SOVG'A",cardDrawn:"KARTA TUSHDI",cardsDrawn:"KARTALAR TUSHDI",claim:"OLISH",newC:"YANGI KARTA",upC:"KUCHAYDI",maxC:"MAKSIMUM: QAYTARILDI",bought:"Sotib olindi",skulls2:"KALLA",souls2:"JON",gems2:"GEMS",noMoney:"Mablag' yetmaydi"});
-Object.assign(T.en,{nEvent:"Event",fxOn:"Snow / effect animation",on:"On",off:"Off",admT:"ADMIN",admS:"Pick a season. The app look changes for every player.",seaSet:"Season changed",nMore:"More",nShop:"Shop",mShop:"Shop",mShopS:"Packs and purchases",mProf:"Profile",mProfS:"Wallet and progress",walT:"WALLET",freeT:"FREE PACKS",freeS:"several times a day",paidT:"PAID PACKS",paidS:"the card is random, the tier is guaranteed",openB:"OPEN",inT:"in",hh:"h",mm:"min",oneRand:"1 random {t} card",geDesc:"Gold; every 41st is a guaranteed Emerald",dailyN:"DAILY GIFT",cardDrawn:"CARD DRAWN",cardsDrawn:"CARDS DRAWN",claim:"CLAIM",newC:"NEW CARD",upC:"UPGRADED",maxC:"MAX: REFUNDED",bought:"Purchased",skulls2:"SKULLS",souls2:"SOULS",gems2:"GEMS",noMoney:"Not enough funds"});
+Object.assign(T.uz,{noGems:"Gem yetarli emas",nEvent:"Event",fxOn:"Qor/effekt animatsiyasi",on:"Yoqiq",off:"O'chiq",admT:"ADMIN",admS:"Faslni tanlang. Hamma o'yinchilarda ilova ko'rinishi shunga almashadi.",seaSet:"Fasl o'zgardi",nMore:"Ko'proq",nShop:"Do'kon",mShop:"Do'kon",mShopS:"Paketlar va xaridlar",mProf:"Profil",mProfS:"Hamyon va progress",walT:"HAMYON",freeT:"BEPUL PAKETLAR",freeS:"kuniga bir necha marta",paidT:"PULLIK PAKETLAR",paidS:"karta tasodifiy, daraja kafolatli",openB:"OCHISH",inT:"yana",hh:"soat",mm:"daq",oneRand:"1 ta tasodifiy {t} karta",geDesc:"Oltin; har 41-chisi Emerald kafolatli",dailyN:"KUNLIK SOVG'A",cardDrawn:"KARTA TUSHDI",cardsDrawn:"KARTALAR TUSHDI",claim:"OLISH",newC:"YANGI KARTA",upC:"KUCHAYDI",maxC:"MAKSIMUM: QAYTARILDI",bought:"Sotib olindi",skulls2:"KALLA",souls2:"JON",gems2:"GEMS",noMoney:"Mablag' yetmaydi"});
+Object.assign(T.en,{noGems:"Not enough gems",nEvent:"Event",fxOn:"Snow / effect animation",on:"On",off:"Off",admT:"ADMIN",admS:"Pick a season. The app look changes for every player.",seaSet:"Season changed",nMore:"More",nShop:"Shop",mShop:"Shop",mShopS:"Packs and purchases",mProf:"Profile",mProfS:"Wallet and progress",walT:"WALLET",freeT:"FREE PACKS",freeS:"several times a day",paidT:"PAID PACKS",paidS:"the card is random, the tier is guaranteed",openB:"OPEN",inT:"in",hh:"h",mm:"min",oneRand:"1 random {t} card",geDesc:"Gold; every 41st is a guaranteed Emerald",dailyN:"DAILY GIFT",cardDrawn:"CARD DRAWN",cardsDrawn:"CARDS DRAWN",claim:"CLAIM",newC:"NEW CARD",upC:"UPGRADED",maxC:"MAX: REFUNDED",bought:"Purchased",skulls2:"SKULLS",souls2:"SOULS",gems2:"GEMS",noMoney:"Not enough funds"});
 let S={screen:"hub",lang:"uz",view:"squad",tier:"all",q:"",sort:"power",n:4,more:null},ME=null,OPEN=[],DIAG="";
 try{const s=JSON.parse(localStorage.getItem("lc_state")||"{}");if(s.lang)S.lang=s.lang;if(s.n)S.n=s.n;if(s.sort)S.sort=s.sort}catch(e){}
 const $=id=>document.getElementById(id);
@@ -458,19 +519,142 @@ function banner(h,big){const s=SEA[SEASON],L=S.lang;return `<div class="banner" 
 function applySeason(){
   document.documentElement.dataset.season=SEASON;
   try{localStorage.setItem("lc_season",SEASON)}catch(e){}
-  fxRun();
+  fxRun();musBtns();if(SEASON!=="winter")musStop();
+}
+S.ev=S.ev||"";
+const WP={ready:false,d:null,err:false,loading:false,busy:false};
+function wpArt(c){const col=TCOL[c.tier]||"#fff";const svg=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'><defs><radialGradient id='p' cx='.35' cy='.3'><stop offset='0' stop-color='#fff'/><stop offset='.55' stop-color='#cfd9f2'/><stop offset='1' stop-color='#7f90c0'/></radialGradient><linearGradient id='b' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${col}' stop-opacity='.6'/><stop offset='1' stop-color='#0c0e2c'/></linearGradient></defs><rect width='300' height='400' fill='url(#b)'/><circle cx='150' cy='170' r='70' fill='url(#p)'/><text x='150' y='190' font-size='64' text-anchor='middle' fill='${col}' font-family='sans-serif' font-weight='800'>?</text></svg>`;return "data:image/svg+xml;utf8,"+encodeURIComponent(svg)}
+function wpMerge(defs,ready){
+  for(const d of defs){
+    if(!CARDS.some(c=>c.id===d.id))CARDS.push(d);
+    if(ready&&API)IMG[d.id]=API+"/api/wp/img/"+d.id;
+  }
+}
+async function wpLoad(){
+  if(WP.loading)return;WP.loading=true;WP.err=false;
+  try{WP.d=await call("/api/wp/state");wpMerge(WP.d.cards,WP.d.ready)}catch(e){WP.err=true}
+  WP.loading=false;if(S.view==="event"&&S.ev==="wp")drawEvent();
+}
+function drawWP(){
+  const el=$("eventv"),d=WP.d,L=S.lang;
+  if(!d){el.innerHTML=WP.err?nd():`<p class="empty">${t("wait")}</p>`;if(!WP.loading&&!WP.err)wpLoad();return}
+  const gems=ME?ME.gems:d.gems,R=d.rates;
+  const img=c=>IMG[c.id]||wpArt(c);
+  const tile=(c,big)=>`<button class="wpc${big?" big":""}" data-wc="${c.id}" style="--c:${TCOL[c.tier]}"><img alt="" src="${img(c)}"><span class="wpn">${esc(c.name)}</span></button>`;
+  const am=d.cards.filter(c=>c.tier==="amber"),em=d.cards.filter(c=>c.tier==="emerald");
+  const bt=["gold","silver","bronze"].map(k=>`<div class="wpb" style="--c:${TCOL[k]}"><b>${TN[L][k]}</b><i>${R[k]}%</i></div>`).join("");
+  const can=d.ready?"":" disabled";
+  const dis1=can||(gems<d.price.one?" data-no=1":""),dis10=can||(gems<d.price.ten?" data-no=1":"");
+  el.innerHTML=`<div class="wpst"><div class="wph"><b>White Pearl Cards</b><span class="wgem">💎 ${fmt(gems)}</span></div>
+  <section class="wpr s"><div class="wpl">S TIER<i>${R.amber}%</i></div><div class="wpcs one">${am.map(c=>tile(c,true)).join("")}</div></section>
+  <section class="wpr e"><div class="wpl">${TN[L].emerald.toUpperCase()}<i>${R.emerald}%</i></div><div class="wpcs four">${em.map(c=>tile(c)).join("")}</div></section>
+  <section class="wpr b"><div class="wpl">B TIER</div><div class="wpcs three">${bt}</div></section></div>
+  <div class="wpbar"><button class="wps" data-spin="1"${dis1}><small>1 SPIN</small><b>💎 ${d.price.one}</b></button><button class="wps hot" data-spin="10"${dis10}><small>10 SPINS</small><b>💎 ${d.price.ten}</b><em>-10%</em></button></div>`;
+}
+let WPT=[];
+function wpIntro(cards,done){
+  WPT.forEach(clearTimeout);WPT=[];
+  const top=cards.reduce((a,c)=>Math.max(a,TRANK[c.tier]||0),0);
+  const pc=top>=5?"#ffb23c":top>=3?"#34d399":"#9db8ff";
+  const T=top>=5?{sk:800,cr:1500,bu:2800,end:3600}:top>=3?{sk:800,cr:1400,bu:2300,end:3000}:{sk:700,cr:1200,bu:1900,end:2600};
+  let pts="";for(let i=0;i<30;i++){const a=i/30*6.283+Math.random()*.4,r=120+Math.random()*160;pts+=`<i class="pt" style="--x:${Math.round(Math.cos(a)*r)}px;--y:${Math.round(Math.sin(a)*r)}px"></i>`}
+  const o=document.createElement("div");o.className="wpo";o.style.setProperty("--pc",pc);
+  o.innerHTML=`<div class="rg"></div><div class="pl"><svg viewBox="0 0 100 100"><polyline points="50,2 56,20 44,34 57,50 46,66 55,98"/><polyline points="44,34 30,40 24,56"/><polyline points="57,50 72,56 80,72"/></svg></div>${pts}<div class="fl"></div>`;
+  document.body.appendChild(o);
+  let fin=false;const end=()=>{if(fin)return;fin=true;WPT.forEach(clearTimeout);WPT=[];o.remove();done()};
+  WPT.push(setTimeout(()=>{o.classList.add("sk");try{Telegram.WebApp.HapticFeedback.impactOccurred("light")}catch(x){}},T.sk));
+  WPT.push(setTimeout(()=>{o.classList.add("cr");try{Telegram.WebApp.HapticFeedback.impactOccurred("medium")}catch(x){}},T.cr));
+  WPT.push(setTimeout(()=>{o.classList.remove("sk");o.classList.add("bu");try{Telegram.WebApp.HapticFeedback.impactOccurred("heavy")}catch(x){}},T.bu));
+  WPT.push(setTimeout(end,T.end));
+  o.onclick=()=>{if(!o.classList.contains("bu")){o.classList.remove("sk");o.classList.add("bu");WPT.forEach(clearTimeout);WPT=[setTimeout(end,500)]}};
+}
+async function wpSpin(n){
+  const d=WP.d;if(WP.busy||!d||!d.ready)return;
+  const cost=n===10?d.price.ten:d.price.one;
+  if((ME?ME.gems:d.gems)<cost){toast(t("noGems"),true);return}
+  WP.busy=true;let r=null;
+  try{r=await call("/api/wp/spin",{n})}catch(e){}
+  WP.busy=false;
+  if(!r){toast(t("err"),true);LAST="";refresh();return}
+  if(ME){ME.gems=r.gems;drawHead()}d.gems=r.gems;
+  r.cards.forEach(c=>{if(c.id>=1001&&API&&!IMG[c.id])IMG[c.id]=API+"/api/wp/img/"+c.id});
+  wpIntro(r.cards,()=>{showDraw(r.cards,"White Pearl Cards");if(S.view==="event"&&S.ev==="wp")drawEvent()});
 }
 function drawEvent(){
+  if(S.ev==="wp"){drawWP();return}
   const el=$("eventv"),L=S.lang;
-  let h=banner(190)+`<div class="box"><div class="kv" style="border-top:0;padding-top:0"><span>${t("fxOn")}</span><button class="btn" id="fxt">${FX.on?t("on"):t("off")}</button></div></div>`;
+  let h=banner(190)+((WP.ready||ADMIN)?`<button class="wpt" data-wpo="1"><span class="pb"${API?` style="background-image:url(${API}/api/wp/banner),var(--pbg)"`:""}></span><span class="sh"></span><b>White Pearl Cards</b></button>`:"")+`<div class="box"><div class="kv" style="border-top:0;padding-top:0"><span>${t("fxOn")}</span><button class="btn" id="fxt">${FX.on?t("on"):t("off")}</button></div></div>`;
   if(ADMIN)h+=`<div class="box"><h2 class="hd">${t("admT")}<span class="admtag">OWNER</span></h2><p class="meta" style="margin:6px 0 0">${t("admS")}</p><div class="sgrid">${Object.keys(SEA).map(k=>`<button class="pickb" data-sea="${k}" aria-pressed="${k===SEASON}"><span>${SEA[k].e}</span><b>${SEA[k].n[L]}</b></button>`).join("")}</div></div>`;
   el.innerHTML=h;
 }
 $("eventv").onclick=async e=>{
-  if(e.target.closest("#fxt")){FX.on=!FX.on;try{localStorage.setItem("lc_fx",FX.on?"1":"0")}catch(x){}fxRun();drawEvent();return}
-  const b=e.target.closest("[data-sea]");if(!b||!ADMIN||b.dataset.sea===SEASON)return;
+  const g=q=>e.target.closest(q);let b;
+  if(g("#fxt")){FX.on=!FX.on;try{localStorage.setItem("lc_fx",FX.on?"1":"0")}catch(x){}fxRun();drawEvent();return}
+  if(g("[data-wpo]")){S.ev="wp";WP.d=null;WP.err=false;drawHead();drawEvent();window.scrollTo(0,0);return}
+  if(b=g("[data-spin]")){if(b.disabled)return;if(b.dataset.no){toast(t("noGems"),true);return}wpSpin(+b.dataset.spin);return}
+  if(b=g("[data-wc]")){const c=CARDS.find(x=>x.id===+b.dataset.wc);if(c)open_(c);return}
+  b=g("[data-sea]");if(!b||!ADMIN||b.dataset.sea===SEASON)return;
   try{const st=await call("/api/season",{season:b.dataset.sea});LAST=JSON.stringify(st);applyState(st);drawHead();drawEvent();toast(t("seaSet")+": "+SEA[SEASON].n[S.lang])}catch(x){toast(t("err"),true)}
 };
+
+
+/* ===== Yangi yil musiqasi ===== */
+const MUS={on:false,ctx:null,audio:null,timer:0,file:null,started:false};
+try{MUS.on=localStorage.getItem("lc_mus")==="1"}catch(e){}
+const JB=[[64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,.5],[64,4],[65,1],[65,1],[65,1.5],[65,.5],[65,1],[64,1],[64,1],[64,.5],[64,.5],[62,1],[62,1],[64,1],[62,1],[67,2],[0,2]];
+const JBASS=[[48,4],[48,4],[48,4],[48,4],[53,4],[53,4],[55,4],[55,4]];
+function musNoise(c,t0,g){
+  const n=c.sampleRate*.05|0,buf=c.createBuffer(1,n,c.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
+  const src=c.createBufferSource();src.buffer=buf;
+  const hp=c.createBiquadFilter();hp.type="highpass";hp.frequency.value=6500;
+  const gn=c.createGain();gn.gain.value=.05;src.connect(hp);hp.connect(gn);gn.connect(g);src.start(t0);
+}
+function musTone(c,g,m,t0,dur,vol,type){
+  const f=440*Math.pow(2,(m-69)/12),o=c.createOscillator(),gn=c.createGain();
+  o.type=type;o.frequency.value=f;
+  gn.gain.setValueAtTime(0,t0);gn.gain.linearRampToValueAtTime(vol,t0+.015);gn.gain.exponentialRampToValueAtTime(.0008,t0+Math.max(.25,dur));
+  o.connect(gn);gn.connect(g);o.start(t0);o.stop(t0+Math.max(.3,dur)+.05);
+}
+function musLoop(){
+  const c=MUS.ctx;if(!c)return;
+  const bt=.4,t0=c.currentTime+.08;let t=t0;
+  for(const [m,b] of JB){
+    if(m){musTone(c,MUS.g,m+12,t,b*bt*.95,.16,"triangle");musTone(c,MUS.g,m+24,t,b*bt*.7,.05,"sine")}
+    t+=b*bt;
+  }
+  let tb=t0;for(const [m,b] of JBASS){musTone(c,MUS.g,m,tb,b*bt*.5,.1,"sine");musTone(c,MUS.g,m,tb+2*bt,b*bt*.4,.07,"sine");tb+=b*bt}
+  for(let i=0;i<Math.round((t-t0)/bt);i++)musNoise(c,t0+i*bt,MUS.g);
+  MUS.timer=setTimeout(musLoop,Math.max(500,(t-c.currentTime-.3)*1000));
+}
+async function musStart(){
+  if(MUS.started)return;
+  if(MUS.file===null){try{const r=await fetch("music/xmas.mp3",{method:"HEAD",cache:"no-store"});MUS.file=r.ok&&/audio|octet/i.test(r.headers.get("content-type")||"")}catch(e){MUS.file=false}}
+  if(!MUS.on)return;MUS.started=true;
+  if(MUS.file){MUS.audio=MUS.audio||Object.assign(new Audio("music/xmas.mp3"),{loop:true,volume:.55});try{await MUS.audio.play()}catch(e){MUS.started=false}return}
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC){MUS.started=false;return}
+  MUS.ctx=new AC();MUS.g=MUS.ctx.createGain();MUS.g.gain.value=.5;MUS.g.connect(MUS.ctx.destination);
+  try{await MUS.ctx.resume()}catch(e){}
+  musLoop();
+}
+function musStop(){
+  MUS.started=false;clearTimeout(MUS.timer);
+  if(MUS.audio)try{MUS.audio.pause()}catch(e){}
+  if(MUS.ctx){try{MUS.ctx.close()}catch(e){}MUS.ctx=null}
+}
+function musBtns(){document.querySelectorAll(".musb").forEach(b=>{b.hidden=SEASON!=="winter";b.setAttribute("aria-pressed",String(MUS.on))})}
+function musBind(){
+  musBtns();
+  document.querySelectorAll(".musb").forEach(b=>{b.onclick=()=>{
+    MUS.on=!MUS.on;try{localStorage.setItem("lc_mus",MUS.on?"1":"0")}catch(e){}
+    musBtns();if(MUS.on)musStart();else musStop();
+  }});
+}
+document.addEventListener("pointerdown",()=>{if(MUS.on&&SEASON==="winter"&&!MUS.started)musStart()},{passive:true});
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){if(MUS.ctx)MUS.ctx.suspend&&MUS.ctx.suspend();if(MUS.audio)try{MUS.audio.pause()}catch(e){}}
+  else if(MUS.on&&SEASON==="winter"){if(MUS.ctx)MUS.ctx.resume&&MUS.ctx.resume();else if(MUS.audio&&MUS.started)MUS.audio.play().catch(()=>{})}
+});
 function nd(){return `<p class="empty">${t("nodata")}${DIAG?`<small style="display:block;margin-top:12px;opacity:.6;word-break:break-all">${esc(DIAG)}</small>`:""}<span style="display:flex;gap:10px;justify-content:center;margin-top:18px"><button class="btn pri" data-retry="1">${t("retry")}</button><button class="btn" data-closeapp="1">${t("closeApp")}</button></span></p>`}
 function save(){try{localStorage.setItem("lc_state",JSON.stringify({lang:S.lang,n:S.n,sort:S.sort}))}catch(e){}}
 function fmt(v){const a=Math.abs(v);for(const[u,x]of[[1e18,"Qi"],[1e15,"Qa"],[1e12,"T"],[1e9,"B"],[1e6,"M"],[1e3,"K"]])if(a>=u)return+(v/u).toFixed(2)+x;return String(v)}
@@ -516,7 +700,7 @@ async function call(path,body){
     API=na;return await go();
   }
 }
-function applyState(st){ME={lvl:st.user.lvl,skulls:st.user.skulls,souls:st.user.souls,gems:st.user.gems,total:st.cards.length,cards:st.cards,builds:st.builds||{},ro:false};ADMIN=!!st.admin;if(st.season&&SEA[st.season]&&st.season!==SEASON){SEASON=st.season;applySeason()}}
+function applyState(st){ME={lvl:st.user.lvl,skulls:st.user.skulls,souls:st.user.souls,gems:st.user.gems,total:st.cards.length,cards:st.cards,builds:st.builds||{},ro:false};ADMIN=!!st.admin;WP.ready=!!st.wp;if(st.xc&&st.xc.length)wpMerge(st.xc,true);if(st.season&&SEA[st.season]&&st.season!==SEASON){SEASON=st.season;applySeason()}}
 let TT=0;
 function toast(m,err){const e=$("toast");e.textContent=m;e.className="toast"+(err?" err":"");e.hidden=false;clearTimeout(TT);TT=setTimeout(()=>{e.hidden=true},2600)}
 async function act(path,body,msg){
@@ -757,14 +941,14 @@ function drawHub(){
   const tu=tgUser(),name=tu?[tu.first_name,tu.last_name].filter(Boolean).join(" "):t("player");
   const av=tu&&tu.photo_url?`<img src="${esc(tu.photo_url)}" alt="">`:esc((name||"?").charAt(0).toUpperCase());
   const info=ME?`${ME.total} ${t("cards")} · ${t("lv")} ${ME.lvl}`:"";
-  $("hub").innerHTML=`<div class="urow"><span class="av">${av}</span><div class="un"><b>${esc(name)}</b><span>${tu&&tu.username?"@"+esc(tu.username):""}</span></div><button class="pill langbtn"></button></div>${banner(124)}<div class="choose">${t("choose")}</div><button class="gt" id="enter"><span class="bg" style="background-image:url(${HERO})"></span><span class="gi">${IC.cards}</span><span class="gtx"><b>LOOKISM CARDS</b><i>${t("gsub")}</i>${info?`<em>${info}</em>`:""}</span><span class="chev">›</span></button>`;
+  $("hub").innerHTML=`<div class="urow"><span class="av">${av}</span><div class="un"><b>${esc(name)}</b><span>${tu&&tu.username?"@"+esc(tu.username):""}</span></div><button class="pill musb" hidden aria-label="Music">♪</button><button class="pill langbtn"></button></div>${banner(124)}<div class="choose">${t("choose")}</div><button class="gt" id="enter"><span class="bg" style="background-image:url(${HERO})"></span><span class="gi">${IC.cards}</span><span class="gtx"><b>LOOKISM CARDS</b><i>${t("gsub")}</i>${info?`<em>${info}</em>`:""}</span><span class="chev">›</span></button>`;
   $("enter").onclick=()=>{S.screen="game";S.view="squad";S.tier="all";S.q="";show();window.scrollTo(0,0)};
 }
 function cur(e,v){return `<span class="cur"><span>${e}</span>${fmt(v||0)}</span>`}
 function drawHead(){
   const v=S.view,base=mineList();
   $("back").innerHTML=IC.back;$("gico").innerHTML=IC.cards;
-  $("sub").textContent=t(v==="more"?(S.more==="shop"?"nShop":S.more==="profile"?"nMe":"nMore"):{squad:"nSquad",cards:"nCards",arena:"nArena",event:"nEvent"}[v]);
+  $("sub").textContent=(v==="event"&&S.ev==="wp")?"White Pearl Cards":t(v==="more"?(S.more==="shop"?"nShop":S.more==="profile"?"nMe":"nMore"):{squad:"nSquad",cards:"nCards",arena:"nArena",event:"nEvent"}[v]);
   $("curs").hidden=!ME;$("curs").innerHTML=ME?cur("💀",ME.skulls)+cur("👻",ME.souls)+cur("💎",ME.gems):"";
   $("q").placeholder=t("search");
   $("sort").innerHTML=["power","hp","str","name"].map(k=>`<option value="${k}"${S.sort===k?" selected":""}>${t(k)}</option>`).join("");
@@ -797,7 +981,7 @@ function drawView(){
 function show(){
   $("hub").hidden=S.screen!=="hub";$("game").hidden=S.screen!=="game";
   if(S.screen==="hub")drawHub();else{drawHead();drawView()}
-  bindLang();
+  bindLang();musBind();
 }
 function sbox(l,v){return `<div class="sb"><span>${l}</span><b>${v}</b></div>`}
 function open_(c){
@@ -830,8 +1014,8 @@ $("tabs").onclick=e=>{const b=e.target.closest(".tab");if(!b)return;S.tier=b.dat
 $("cols").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.n=+b.dataset.n;save();drawHead();drawView()};
 $("sort").onchange=e=>{S.sort=e.target.value;PAGE=40;save();drawView()};
 $("q").oninput=e=>{S.q=e.target.value;PAGE=40;drawView()};
-$("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.view=b.dataset.v;if(S.view==="more")S.more=null;if(S.view==="arena"&&!(FW.view&&FW.view.active))FW.loaded=false;S.tier="all";S.q="";PAGE=40;$("q").value="";drawHead();drawView();window.scrollTo(0,0)};
-$("back").onclick=()=>{if(S.screen==="game"&&S.view==="more"&&S.more){S.more=null;drawHead();drawMore();window.scrollTo(0,0);return}S.screen="hub";show();window.scrollTo(0,0)};
+$("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.view=b.dataset.v;S.ev="";if(S.view==="more")S.more=null;if(S.view==="arena"&&!(FW.view&&FW.view.active))FW.loaded=false;S.tier="all";S.q="";PAGE=40;$("q").value="";drawHead();drawView();window.scrollTo(0,0)};
+$("back").onclick=()=>{if(S.screen==="game"&&S.view==="event"&&S.ev){S.ev="";drawHead();drawEvent();window.scrollTo(0,0);return}if(S.screen==="game"&&S.view==="more"&&S.more){S.more=null;drawHead();drawMore();window.scrollTo(0,0);return}S.screen="hub";show();window.scrollTo(0,0)};
 $("sheet").onclick=e=>{if(e.target===$("sheet"))close_()};
 let RETRYING=false;
 async function retryInit(){
